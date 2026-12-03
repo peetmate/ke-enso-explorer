@@ -6,7 +6,7 @@
   "source_file": "ken-ndvi-subnat-full.csv",
   "crosswalk_source": "OCHA Kenya Common Operational Dataset - admin boundaries (cod-ab-ken), ken_admin_boundaries.xlsx (admin1 p-code -> county name)",
   "license": "Publisher-declared: WFP VAM CC BY; OCHA COD CC BY-IGO. Scoped external-use review is recorded separately.",
-  "fetched_on": "2026-11-19",
+  "fetched_on": "2026-12-03",
   "method": "Deterministic (_sources/parse_ndvi.py), no LLM/transcription. WFP publishes on the OCHA legacy sub-county grid: admin2 p-codes are KE + county(001-047) + subunit, so the county is exactly the 5-char p-code prefix. County value = PIXEL-WEIGHTED (n_pixels) rollup of the sub-unit NDVI and its long-term mean; the anomaly is recomputed from the rolled-up values (ndvi / ndvi_mean * 100), never averaged directly. County name from the OCHA COD admin1 table; joined to the canonical 47 + gaul1_code via county_key (0 name mismatches after normalization).",
   "grain": "one row per county x dekad (10-day)",
   "columns": {
@@ -20,7 +20,7 @@
     "ndvi_pct_normal": "ndvi / ndvi_mean * 100 -> % of normal; <100 = vegetation deficit / drought stress",
     "n_pixels": "total MODIS pixels aggregated for the county-dekad"
   },
-  "coverage": "47 counties; 877 observed dekads, 2002-07-01 to 2026-11-01; 41219 county-dekads.",
+  "coverage": "47 counties; 878 observed dekads, 2002-07-01 to 2026-11-11; 41266 county-dekads.",
   "validation": "Signal sanity-checked against known droughts: Marsabit 2022 (peak Horn drought) mean 81% of normal (min 63%); 2018 recovery 124%. Below-100 in drought years, above-100 in wet recovery years - physically consistent.",
   "used_by": "notebook.qmd Block 4 (vegetation-condition NDVI chart)",
   "revisions": "Trailing observations may be revised by WFP; each refresh rebuilds the complete supplied history. See dated maintenance receipts for observed changes.",
@@ -29,11 +29,11 @@
     "date"
   ],
   "input_sha256": {
-    "ken-ndvi-subnat-full.csv": "575a923d10436c4a34e9bb63213a94a2ac57835ee87dca75047933336a72bef5",
+    "ken-ndvi-subnat-full.csv": "cccb600805dc65c716764d6cc419eb31b6a712f60d2cde57ed55e95f5f75acb6",
     "ken_admin_boundaries.xlsx": "530f002f4b1561c5675f6978713770fe5f7f739af9d703f1a3881b5b469e88fc",
     "county_key.parquet": "ac02e5b174f653b960d9bf5879949b0693e2df11a9339c392b1b0b2d36571da8"
   },
-  "output_sha256": "b38c3477479f04e831192a542736d5a930b90958b71d22964d98dccf8a068450",
+  "output_sha256": "55b3b90c1fbc42d784874506955c6d3e7cb9955b372a27a84cb950f695b812b1",
   "refresh_command": "python3 data/KE-enso-explorer/_sources/parse_ndvi.py <WFP-CSV> <OCHA-COD-XLSX> <county-key-parquet> <output-parquet>",
   "fields": {
     "county": {

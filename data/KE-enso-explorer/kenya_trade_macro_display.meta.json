@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-11-20T00:06:05.237632+00:00",
+  "built_at": "2026-12-03T23:41:45.672712+00:00",
   "rows": 650,
   "columns": [
     "commodity_id",
@@ -41,7 +41,7 @@
     "exchange_rate_kes_usd"
   ],
   "source_rights_status": "FAOSTAT and UN Comtrade (cut roses) only; external delivery remains subject to recorded output decisions and database-wide Comtrade limits",
-  "sha256": "0c14b70fab54b9406e2248b52bd90b11c4c8beb49a76f7b5e5fb43521801b7db",
+  "sha256": "9241b68afe037dad9dba98c35f81074c95a8ffc68c58a39b8d5e51cd58f22e25",
   "caveats": [
     "Year grid is not observed coverage. Missing values remain null wherever TCL has no observation; cut roses use Comtrade World totals.",
     "Rice macro trade uses FAOSTAT TCL items 31 (Rice, milled) and 32 (Rice, broken) summed; paddy rice (item 27) and production are excluded.",

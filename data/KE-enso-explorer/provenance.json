@@ -5,9 +5,10 @@
   "cdh": "hazards_prototype/metadata/cdh/",
   "catalogue": "hazards_prototype/metadata/catalogue/",
   "local_drafts": "data/KE-enso-explorer/_sources/cdh_local/",
-  "validator": "/tmp/ke-ndma-cdh-standard/scripts/validate-yaml.js",
+  "validator": "/tmp/ke-refresh-cdh-standard-20261203/scripts/validate-yaml.js",
   "validation_scope": [
-   "kenya-ndma-bulletin-index"
+   "kenya-ndvi-county-wfp",
+   "kenya-trade-macro"
   ]
  },
  "state_values": [
@@ -2871,14 +2872,14 @@
     "modis_ndvi",
     "wfp_ndvi"
    ],
-   "title": "County vegetation history",
+   "title": "WFP VAM MODIS NDVI and vegetation anomalies, Kenya counties, dekadal",
    "title_source": "cdh",
    "category": "satellite",
    "state": "draft",
-   "state_basis": "local-draft",
+   "state_basis": "local-draft-validator-strict",
    "hosting": "unknown",
    "settled": false,
-   "summary": "Pixel-weighted NASA/WFP subcounty observations aggregated to 47 Kenyan counties; dekadal values and source-normal comparison retained. WFP normal period is not verified as 1991–2020. Never relabel it as that baseline; greenness is not measured livestock recovery.",
+   "summary": "Pixel-weighted NASA/WFP subcounty MODIS collection 6.1 observations aggregated to 47 Kenyan counties: 41,266 county-dekads from 2002-07-01 to 2026-11-11. Source long-term normals are retained, not assumed to use 1991–2020.",
    "licence": {
     "id": "LicenseRef-WFP-CC-BY-and-COD-IGO",
     "url": "https://data.humdata.org/dataset/ken-ndvi-subnational",
@@ -2911,17 +2912,17 @@
     }
    ],
    "citation": {
-    "text": "NASA, World Food Programme and OCHA COD (2026-11-19) County vegetation history. AAA Adaptation Atlas, credited extract.",
+    "text": "NASA, World Food Programme and OCHA COD (2026-12-03) WFP VAM MODIS NDVI and vegetation anomalies, Kenya counties, dekadal. AAA Adaptation Atlas, credited extract.",
     "url": "https://data.humdata.org/dataset/ken-ndvi-subnational",
     "dois": [
      "10.5067/MODIS/MOD13Q1.061"
     ],
-    "accessed": "2026-11-19",
+    "accessed": "2026-12-03",
     "authors": [
      "NASA, World Food Programme and OCHA COD"
     ],
-    "year": "2026-11-19",
-    "title": "County vegetation history",
+    "year": "2026-12-03",
+    "title": "WFP VAM MODIS NDVI and vegetation anomalies, Kenya counties, dekadal",
     "publisher": "AAA Adaptation Atlas, credited extract"
    },
    "caveats": [
@@ -2929,9 +2930,8 @@
    ],
    "avoid": [
     {
-     "use": "Analysis of seasons other than MAM and OND, or of within-season phenology.",
-     "reason": "Only the two rainy-season means are published; the 16-day cadence is not retained.",
-     "use_instead": "The MOD13Q1 16-day archive at NASA LP DAAC."
+     "use": "Treating vegetation greenness as measured pasture biomass or livestock recovery",
+     "reason": "NDVI measures vegetation greenness; no field-calibrated biomass or livestock recovery model is included."
     }
    ],
    "intended_uses": [
@@ -2940,7 +2940,7 @@
    ],
    "coverage": {
     "spatial": "kenya",
-    "temporal": "2002 to 2026",
+    "temporal": "2002-07-01 to 2026-11-11",
     "crs": "EPSG:4326",
     "bbox": [
      33.9,
@@ -2990,8 +2990,8 @@
     },
     {
      "id": "collection-extract",
-     "description": "Copy validated local observations without changing values; embed source credit and record observed coverage, primary keys, null semantics and hashes. Field renaming and source transformations are documented in the metadata sidecars.",
-     "date": "2026-11-19",
+     "description": "Rebuild county dekads through _sources/parse_ndvi.py using pixel weights and OCHA COD county crosswalk. Recompute percentage of normal from unrounded weighted sums. Latest refresh adds 47 county-dekads and revises 604 prior rows; source means and pixel counts unchanged. Frozen collection releases remain separate.",
+     "date": "2026-12-03",
      "code": null,
      "code_url": null,
      "derived_from": []
@@ -3074,7 +3074,7 @@
     ],
     "schema_version": "v0.3.0",
     "created": "2026-08-28",
-    "updated": "2026-11-19"
+    "updated": "2026-12-03"
    },
    "record": {
     "cdh": "atlas_notebooks:data/KE-enso-explorer/_sources/cdh_local/kenya-ndvi-county-wfp.yaml",
@@ -7484,7 +7484,7 @@
    "title_source": "cdh",
    "category": "markets",
    "state": "draft",
-   "state_basis": "local-draft",
+   "state_basis": "local-draft-validator-strict",
    "hosting": "unknown",
    "settled": false,
    "summary": "Annual ten-commodity panel combining FAOSTAT trade with separately scoped food balances, IMF IFS exchange rates via World Bank WDI (PA.NUS.FCRF), and World Bank annual benchmark prices. Requested grid 1961–2025; actual coverage varies by field and commodity.",
@@ -7543,7 +7543,8 @@
    "caveats": [
     "TCL quantities are tonnes and values converted from 1000 USD to USD. FBS quantities are converted from 1000 tonnes and retained in separate columns because their commodity scopes differ. Sugar TCL uses refined sugar code 164. No paddy-to-milled rice, sugarcane-to-sugar, or green-to-made tea conversion is assumed. Supply and import dependency require complete matching production and trade observations. A row in the requested year grid does not imply observations. Missing values are null. Cut flowers have no TCL series; cut roses use reported Comtrade World totals for HS060311. Signed apparent_balance_t retains negative accounting residuals; net_supply_t and dependency are null where that balance is negative, pending stock/calendar reconciliation.",
     "The Explorer serves the filtered display extract (kenya_trade_macro_display.parquet) for Figures 4.7 and 4.9. Exchange-rate context in Figure 4.10 uses the published IMF International Financial Statistics annual period average via World Bank WDI (PA.NUS.FCRF, CC BY 4.0). Pink Sheet prices are global benchmarks, not realized Kenya prices (display pending source terms). Retired Central Bank of Kenya values are absent from the current pipeline; historical git objects retain them.",
-    "Climate associations require controls for global prices, exchange rates, policy and reporting changes; trade alone cannot attribute impacts to ENSO. Source accessed 2026-11-05. Rice trade uses TCL items 31 (milled) plus 32 (broken); paddy production is withheld. Licensor roles apply only to the named providers’ components and do not clear the combined file. World Bank Pink Sheet benchmark decisions remain unresolved."
+    "Climate associations require controls for global prices, exchange rates, policy and reporting changes; trade alone cannot attribute impacts to ENSO. Source accessed 2026-11-05. Rice trade uses TCL items 31 (milled) plus 32 (broken); paddy production is withheld. Licensor roles apply only to the named providers’ components and do not clear the combined file. World Bank Pink Sheet benchmark decisions remain unresolved.",
+    "Food Balances edition updated by FAOSTAT on 2026-11-23, acquired 2026-12-03, covers 2010–2024. FBS quantities remain separate and converted from 1000 tonnes to tonnes. Other source editions unchanged. Dated input hashes and revision checks: playbook/handovers/KE-enso-explorer/data_updates/2026-12-03/README.md."
    ],
    "avoid": [
     {
@@ -7653,7 +7654,7 @@
     ],
     "schema_version": "v0.3.0",
     "created": null,
-    "updated": null
+    "updated": "2026-12-03"
    },
    "record": {
     "cdh": "atlas_notebooks:data/KE-enso-explorer/_sources/cdh_local/kenya-trade-macro.yaml",
